@@ -1,3 +1,5 @@
+<img width="1536" height="768" alt="axiom" src="https://github.com/user-attachments/assets/92722109-1630-448a-b1ec-82187a5debf1" />
+
 # Axiom
 
 <p align="center">
@@ -116,7 +118,7 @@ Designed with real-world business requirements in mind:
 
 | Dashboard | AI Chat |
 |-----------|---------|
-| ![](docs/screenshots/dashboard.png) | ![](docs/screenshots/chat.png) |
+| <img width="1366" height="768" alt="dashboard" src="https://github.com/user-attachments/assets/f1b53ecf-6920-4e0d-800b-9716a48ab25e" /> | <img width="1366" height="768" alt="agents" src="https://github.com/user-attachments/assets/96b5ef6d-36a0-4765-b1d9-4fa8c9a6aee0" /> |
 
 ---
 
