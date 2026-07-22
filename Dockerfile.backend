@@ -1,0 +1,37 @@
+# ── Axiom — Backend ───────────────────────────────────────────────────────────
+# Serves the FastAPI application (and the pre-built React frontend from
+# frontend/dist when present).  Build the frontend first with Dockerfile.frontend
+# or via `make build`, then copy the dist into this image.
+
+FROM python:3.13-slim AS base
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+# ── System deps ────────────────────────────────────────────────────────────────
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        libpq-dev \
+        gcc \
+    && rm -rf /var/lib/apt/lists/*
+
+# ── Python deps ────────────────────────────────────────────────────────────────
+COPY pyproject.toml uv.lock ./
+RUN pip install --no-cache-dir uv && \
+    uv export --frozen --no-dev --no-emit-project -o /tmp/requirements.txt && \
+    pip install --no-cache-dir -r /tmp/requirements.txt
+
+# ── Application source ────────────────────────────────────────────────────────
+COPY backend/  ./backend/
+COPY alembic/  ./alembic/
+COPY alembic.ini ./
+
+# ── Pre-built frontend (optional — omit if serving frontend separately) ────────
+# To include: build the frontend first (`make build`) then uncomment below.
+# COPY frontend/dist/ ./frontend/dist/
+
+EXPOSE 5000
+
+# Run database migrations then start the server
+CMD ["sh", "-c", "alembic upgrade head && uvicorn backend.main:app --host 0.0.0.0 --port 5000"]

@@ -1,0 +1,64 @@
+# ── Axiom — Docker Compose ────────────────────────────────────────────────────
+# Starts three services: PostgreSQL database, FastAPI backend, React frontend.
+#
+# Usage:
+#   docker compose up --build          # build images and start in foreground
+#   docker compose up --build -d       # start in background  (make docker-up)
+#   docker compose down                # stop and remove containers
+#   docker compose logs -f backend     # tail backend logs
+#
+# Environment variables are read from a .env file in the project root.
+# Copy .env.example to .env and fill in the required secrets before running.
+
+services:
+
+  # ── PostgreSQL ──────────────────────────────────────────────────────────────
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB:       axiom
+      POSTGRES_USER:     axiom
+      POSTGRES_PASSWORD: axiom
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U axiom -d axiom"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # ── FastAPI backend ─────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      DATABASE_URL:     postgresql://axiom:axiom@db:5432/axiom
+      JWT_SECRET:       ${JWT_SECRET}
+      GEMINI_API_KEY:   ${GEMINI_API_KEY}
+      JIRA_BASE_URL:    ${JIRA_BASE_URL}
+      JIRA_EMAIL:       ${JIRA_EMAIL}
+      JIRA_API_KEY:     ${JIRA_API_KEY}
+      JIRA_PROJECT_KEY: ${JIRA_PROJECT_KEY}
+      SESSION_SECRET:   ${SESSION_SECRET}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # ── React / nginx frontend ──────────────────────────────────────────────────
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

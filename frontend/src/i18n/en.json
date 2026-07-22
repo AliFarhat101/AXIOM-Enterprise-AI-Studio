@@ -1,0 +1,70 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "documents": "Documents",
+    "agents": "Agents"
+  },
+  "auth": {
+    "signIn": "Sign in to Axiom",
+    "createAccount": "Create an account",
+    "email": "Email address",
+    "password": "Password",
+    "displayName": "Display name",
+    "signInBtn": "Sign in",
+    "createAccountBtn": "Create account",
+    "pleaseWait": "Please wait…",
+    "noAccount": "Don't have an account?",
+    "signUp": "Sign up",
+    "haveAccount": "Already have an account?",
+    "signInLink": "Sign in",
+    "signOut": "Sign out",
+    "brandTagline": "AI-powered enterprise intelligence"
+  },
+  "dashboard": {
+    "welcome": "Welcome back, {{name}}",
+    "subtitle": "What would you like to work on today?",
+    "documentsTitle": "Documents",
+    "documentsDesc": "Upload PDFs, Word docs, spreadsheets, and text files to build your knowledge base.",
+    "agentsTitle": "Agents",
+    "agentsDesc": "Chat with specialized AI agents — Knowledge Assistant, Analyst, Ops, and Executive Briefing.",
+    "quickActions": "Quick actions",
+    "stats": {
+      "documents": "Documents",
+      "uploaded": "uploaded",
+      "agents": "Agents",
+      "available": "available",
+      "lastActive": "Last active",
+      "noSessions": "no sessions yet"
+    },
+    "action": {
+      "uploadDoc": "Upload a document",
+      "uploadDocSub": "Add PDF, DOCX, XLSX, or TXT",
+      "startChat": "Start a conversation",
+      "startChatSub": "Choose an AI agent to work with"
+    }
+  },
+  "documents": {
+    "title": "Documents",
+    "subtitle": "Upload files to add them to your knowledge base. Supported: PDF, DOCX, XLSX, TXT.",
+    "dropZoneIdle": "Drag & drop a file, or click to browse",
+    "dropZoneDragging": "Drop to upload",
+    "fileTypes": "PDF · DOCX · XLSX · TXT",
+    "uploading": "Extracting text & generating embeddings…",
+    "uploadingNote": "This may take a moment for large files.",
+    "noDocuments": "No documents yet. Upload one above to get started.",
+    "delete": "Delete document",
+    "uploadBtn": "Upload file"
+  },
+  "agents": {
+    "title": "Agents",
+    "sectionLabel": "Agents",
+    "startConversation": "Start a conversation with {{name}}",
+    "placeholder": "Message {{name}}…",
+    "hint": "Enter to send · Shift+Enter for new line",
+    "selectAgent": "Select an agent to begin"
+  },
+  "language": {
+    "en": "EN",
+    "ar": "AR"
+  }
+}

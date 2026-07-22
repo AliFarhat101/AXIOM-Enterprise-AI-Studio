@@ -1,0 +1,4 @@
+- [Frontend package install location](frontend-packages.md) — always install frontend packages with `cd frontend && npm install`, never via the agent installLanguagePackages callback (installs to wrong root dir).
+- [RAG test quirks](rag-test-quirks.md) — embed mock target, 3072-dim vectors, StaticPool for SQLite, Playwright in Replit (system chromium path, .com TLD for test emails).
+- [Tailwind v4 vite plugin issues](tailwind-setup.md) — @tailwindcss/vite v4 didn't generate CSS in dev mode; use Tailwind v3 + postcss.config.cjs + tailwind.config.js instead.
+- [i18n + RTL setup](i18n-rtl-setup.md) — react-i18next with dir on <html>; AppShell uses rtl:flex-row-reverse; AgentWorkspace inner split uses rtl:flex-row-reverse; logical props (border-e, ps-, ms-, text-start) throughout.

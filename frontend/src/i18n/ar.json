@@ -1,0 +1,70 @@
+{
+  "nav": {
+    "dashboard": "لوحة التحكم",
+    "documents": "المستندات",
+    "agents": "المساعدون"
+  },
+  "auth": {
+    "signIn": "تسجيل الدخول إلى أكسيوم",
+    "createAccount": "إنشاء حساب جديد",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "displayName": "الاسم المعروض",
+    "signInBtn": "تسجيل الدخول",
+    "createAccountBtn": "إنشاء الحساب",
+    "pleaseWait": "يرجى الانتظار…",
+    "noAccount": "ليس لديك حساب؟",
+    "signUp": "سجّل الآن",
+    "haveAccount": "لديك حساب بالفعل؟",
+    "signInLink": "تسجيل الدخول",
+    "signOut": "تسجيل الخروج",
+    "brandTagline": "ذكاء اصطناعي للمؤسسات"
+  },
+  "dashboard": {
+    "welcome": "مرحباً، {{name}}",
+    "subtitle": "ماذا تريد أن تعمل اليوم؟",
+    "documentsTitle": "المستندات",
+    "documentsDesc": "ارفع ملفات PDF والمستندات وجداول البيانات لبناء قاعدة معرفتك.",
+    "agentsTitle": "المساعدون",
+    "agentsDesc": "تحدّث مع المساعدين المتخصصين — مساعد المعرفة والمحلل والعمليات والإحاطة التنفيذية.",
+    "quickActions": "إجراءات سريعة",
+    "stats": {
+      "documents": "المستندات",
+      "uploaded": "مرفوع",
+      "agents": "المساعدون",
+      "available": "متاح",
+      "lastActive": "آخر نشاط",
+      "noSessions": "لا توجد جلسات بعد"
+    },
+    "action": {
+      "uploadDoc": "رفع مستند",
+      "uploadDocSub": "أضف PDF أو DOCX أو XLSX أو TXT",
+      "startChat": "ابدأ محادثة",
+      "startChatSub": "اختر مساعداً للعمل معه"
+    }
+  },
+  "documents": {
+    "title": "المستندات",
+    "subtitle": "ارفع الملفات لإضافتها إلى قاعدة معرفتك. الصيغ المدعومة: PDF، DOCX، XLSX، TXT.",
+    "dropZoneIdle": "اسحب الملف وأفلته هنا، أو انقر للتصفح",
+    "dropZoneDragging": "أفلت الملف للرفع",
+    "fileTypes": "PDF · DOCX · XLSX · TXT",
+    "uploading": "جاري استخراج النص وإنشاء التضمينات…",
+    "uploadingNote": "قد يستغرق هذا بعض الوقت للملفات الكبيرة.",
+    "noDocuments": "لا توجد مستندات بعد. ارفع ملفاً للبدء.",
+    "delete": "حذف المستند",
+    "uploadBtn": "رفع ملف"
+  },
+  "agents": {
+    "title": "المساعدون",
+    "sectionLabel": "المساعدون",
+    "startConversation": "ابدأ محادثة مع {{name}}",
+    "placeholder": "راسل {{name}}…",
+    "hint": "Enter للإرسال · Shift+Enter لسطر جديد",
+    "selectAgent": "اختر مساعداً للبدء"
+  },
+  "language": {
+    "en": "EN",
+    "ar": "AR"
+  }
+}
